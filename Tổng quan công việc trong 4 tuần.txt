@@ -1,0 +1,68 @@
+
+CHẶNG 1: NỀN TẢNG LINUX & HỆ ĐIỀU HÀNH (TUẦN 1 – TUẦN 4)
+
+1. Danh sách Tài liệu Gốc (Sách & Tài liệu chuẩn)
+
+• Sách gối đầu giường: How Linux Works: What Every Superuser Should Know (Brian Ward) — Cuốn sách giải thích tường tận từ quy trình boot, kernel, thiết bị, hệ thống tệp cho đến mạng Linux mà không lan man.
+• Sách thực hành dòng lệnh & Scripting: The Linux Command Line (William Shotts — có bản PDF miễn phí chính thức trên linuxcommand.org) — Đọc kỹ phần xử lý văn bản (grep, awk, sed, regex) và lập trình Bash.
+• Tài liệu trực tiếp trên máy: Hệ thống man pages (đặc biệt là man 7 capabilities, man 5 proc, man 5 systemd.exec) và tài liệu chuẩn của The Linux Foundation (Introduction to Linux).
+
+2. Hệ thống Bài Lab Thực hành Chuẩn (Hands-on Labs)
+
+• Tuần 1 – Làm chủ CLI & Phân quyền:
+	• Hoàn thành từ Level 0 đến Level 25 trên OverTheWire: Bandit.
+	• Tự tạo cấu trúc thư mục dự án cho 3 nhóm người dùng (dev, ops, audit), áp dụng kết hợp chmod, chown, SGID, Sticky Bit và setfacl để kiểm soát quyền truy cập chéo.
+• Tuần 2 – Soi Tiến trình & Hộp cát (systemd):
+	• Hoàn thành Level 26 đến Level 33 của OverTheWire: Bandit (thoát khỏi Restricted Shell và Git repositories).
+	• Dùng strace và /proc/<PID>/ phân tích hành vi của tiến trình sshd và nginx.
+	• Tự viết 2 tệp cấu hình dịch vụ systemd đạt điểm an toàn trên systemd-analyze security.
+• Tuần 3 – Nhật ký Hệ thống & Giám sát Nhân (auditd):
+	• Cấu hình auditd (viết luật trong /etc/audit/rules.d/) để ghi nhận mọi thao tác đọc/ghi vào /etc/shadow, /etc/sudoers và mọi lệnh chạy dưới quyền root.
+	• Cấu hình xoay vòng nhật ký (logrotate) và truy vấn sự cố qua journalctl.
+• Tuần 4 – Tự động hóa với Bash Scripting:
+	• Viết 2 công cụ Bash hoàn chỉnh (không dùng công cụ bên thứ ba):
+		1. Log Analyzer: Quét /var/log/auth.log, thống kê top 10 IP tấn công Brute-force SSH và tự động xuất báo cáo.
+		2. Host Security Auditor: Tự động quét tìm toàn bộ file SUID/SGID, thư mục cho phép ghi toàn cục (world-writable), và các cổng mạng đang LISTEN dưới quyền root.
+
+3. Cột mốc Tự kiểm tra Năng lực Cuối Tuần 4 (Milestone 1)
+
+Bạn chỉ bước sang Chặng 2 khi tự thực hiện trơn tru 4 bài kiểm tra không cần tra cứu tài liệu sau:
+• Giải thích chính xác sự khác nhau giữa Real UID, Effective UID và cách Linux Capabilities chia nhỏ quyền root.
+• Nhìn vào một PID bất kỳ, dùng /proc và ss để chỉ ra tiến trình đó đang mở file nào, dùng bao nhiêu RAM, và đang kết nối tới IP/Port nào.
+• Viết một dịch vụ chạy ngầm qua systemd dưới tài khoản không có shell (nologin), tự động khởi động lại khi lỗi và bị khóa quyền ghi ra hệ thống.
+• Viết một đoạn lệnh ống (pipeline) kết hợp grep, awk, sort, uniq để trích xuất dữ liệu từ một file log hàng chục nghìn dòng trong vài giây.
+
+CHẶNG 2: NỀN TẢNG MẠNG MÁY TÍNH (TUẦN 5 – TUẦN 8)
+
+
+1. Danh sách Tài liệu Gốc (Sách & Tài liệu chuẩn)
+
+• Sách kiến trúc mạng kinh điển: Computer Networking: A Top-Down Approach (James Kurose & Keith Ross) — Tập trung đọc sâu 4 chương đầu: Application Layer (HTTP, DNS), Transport Layer (TCP/UDP), Network Layer (IP, Subnetting, Routing, NAT), và Link Layer (Ethernet, ARP, VLAN).
+• Sách thực hành hạ tầng & định tuyến: Tài liệu giáo trình chuẩn CCNA 200-301 Official Cert Guide (Wendell Odom — Tập 1) — Dùng để luyện kỹ năng chia mạng con (Subnetting) và hiểu cách Switch/Router chuyển tiếp khung tin/gói tin.
+• Tài liệu phân tích gói tin: Practical Packet Analysis (Chris Sanders) — Hướng dẫn đọc hiểu gói tin ở tầng bit/byte bằng Wireshark.
+
+2. Hệ thống Bài Lab Thực hành Chuẩn (Hands-on Labs)
+
+• Tuần 5 – Chia mạng con (Subnetting) & Tầng Liên kết (Layer 2):
+	• Luyện tính nhẩm Subnetting/CIDR và VLSM trên trang subnetipv4.com cho đến khi tính xong 1 bài dưới 20 giây.
+	• Dựng mô hình mạng trên Cisco Packet Tracer (hoặc GNS3): Cấu hình Switch chia 2 VLAN (VLAN 10 - Nhân viên, VLAN 20 - Máy chủ), cấu hình cổng Trunk (802.1Q) và định tuyến liên VLAN (Router-on-a-Stick).
+• Tuần 6 – Định tuyến (Routing) & NAT trên Linux:
+	• Dựng mô hình 3 máy ảo Linux (Client — Linux Router — Server). Bật net.ipv4.ip_forward=1 trên máy ở giữa.
+	• Cấu hình bảng định tuyến tĩnh (ip route add) để Client và Server ở 2 dải mạng khác nhau giao tiếp được với nhau; sau đó cấu hình NAT Masquerade bằng nftables/iptables để mạng nội bộ đi ra ngoài qua một IP duy nhất.
+• Tuần 7 – Giao thức Cốt lõi (DNS, HTTP/HTTPS, TLS):
+	• Tự cài đặt một máy chủ DNS nội bộ bằng BIND9 hoặc Unbound trên Linux Server, cấu hình bản ghi A, CNAME, PTR và dùng dig +trace để theo dõi toàn bộ cây phân giải tên miền từ Root Server.
+	• Dựng máy chủ Web Nginx hỗ trợ HTTPS (tự tạo Certificate Authority nội bộ bằng openssl), kiểm tra chuỗi chứng chỉ bằng openssl s_client.
+• Tuần 8 – Phân tích Gói tin Chuyên sâu (tcpdump & Wireshark):
+	• Tải các bộ file mẫu lưu lượng tấn công từ malware-traffic-analysis.net hoặc wireshark.org (SampleCaptures).
+	• Dùng bộ lọc hiển thị (Display Filters) của Wireshark để bắt trọn và giải thích từng trường dữ liệu của: quá trình phân giải ARP, bắt tay TCP 3 bước, quá trình ngắt kết nối (FIN/RST), và quá trình trao đổi khóa TLS 1.3 Handshake.
+
+3. Cột mốc Tự kiểm tra Năng lực Cuối Tuần 8 (Milestone 2)
+
+Bạn sẵn sàng bước vào Chặng 3 (Bảo mật Mạng Biên & Firewall) khi tự làm được 4 bài kiểm tra thực chiến sau:
+• Cho một địa chỉ IP bất kỳ kèm tiền tố (ví dụ 172.16.45.130/26), tính chính xác Network ID, Broadcast ID, dải IP khả dụng và Subnet Mask trong vòng 30 giây.
+• Vẽ lại đầy đủ hành trình một gói tin từ lúc gõ https://example.com trên trình duyệt cho đến khi trang web hiện ra (đi qua ARP, DNS, TCP Handshake, TLS Handshake, HTTP GET).
+• Tự tay dựng mạng 2 phân vùng qua một máy chủ Linux đóng vai trò Router + NAT mà không cần dùng công cụ giao diện đồ họa.
+• Mở một file .pcap bất kỳ bằng Wireshark hoặc tcpdump, lọc ra được các kết nối thất bại (TCP RST hoặc ICMP Unreachable) và xác định chính xác máy nào đang quét cổng (Port Scan) trong mạng.
+Để bắt đầu ngay nhịp học 8 giờ/ngày theo bộ tài liệu chuẩn này, bạn muốn chúng ta triển khai bước nào trước?
+• Khởi động Tuần 1 (Chặng 1): Bắt đầu với bài tập phân quyền nâng cao (SGID, Sticky Bit, ACL) và cấu trúc thư mục thực tế trên máy Server của bạn
+• Thiết lập hệ thống quản lý tiến độ (GitHub Lab Tracker): Tạo bộ khung thư mục và mẫu báo cáo kỹ thuật cho từng tuần để lưu trữ toàn bộ bài tập từ Tuần 1 đến Tuần 8
